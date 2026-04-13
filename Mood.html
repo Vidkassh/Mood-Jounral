@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mood Journal — Your Inner Universe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a12;
+    --bg2: #0f0f1a;
+    --bg3: #13131f;
+    --surface: #16162400;
+    --border: rgba(255,255,255,0.07);
+    --text: #e8e4dc;
+    --muted: #6b6880;
+    --accent: #c4a882;
+
+    --joy:     #f5c842;
+    --calm:    #5dc8a0;
+    --sad:     #5b8fff;
+    --anxious: #ff7c5c;
+    --excited: #c97bff;
+    --angry:   #ff4d6d;
+    --tired:   #7a8aaa;
+    --love:    #ff9eb5;
+    --neutral: #8a8a9a;
+
+    --joy-glow:     rgba(245,200,66,0.35);
+    --calm-glow:    rgba(93,200,160,0.35);
+    --sad-glow:     rgba(91,143,255,0.35);
+    --anxious-glow: rgba(255,124,92,0.35);
+    --excited-glow: rgba(201,123,255,0.35);
+    --angry-glow:   rgba(255,77,109,0.35);
+    --tired-glow:   rgba(122,138,170,0.35);
+    --love-glow:    rgba(255,158,181,0.35);
+    --neutral-glow: rgba(138,138,154,0.35);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Stars background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(1px 1px at 15% 20%, rgba(255,255,255,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 40% 10%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 70% 30%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 85% 15%, rgba(255,255,255,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 55% 45%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 25% 65%, rgba(255,255,255,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 90% 60%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 10% 80%, rgba(255,255,255,0.3) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 60% 75%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 78% 88%, rgba(255,255,255,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 33% 90%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 5% 45%, rgba(255,255,255,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 48% 58%, rgba(255,255,255,0.25) 0%, transparent 100%),
+      radial-gradient(1px 1px at 92% 40%, rgba(255,255,255,0.35) 0%, transparent 100%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Nebula glow */
+  body::after {
+    content: '';
+    position: fixed;
+    top: -20%;
+    right: -10%;
+    width: 60vw;
+    height: 60vw;
+    background: radial-gradient(ellipse, rgba(80,40,120,0.12) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .app {
+    position: relative;
+    z-index: 1;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+  }
+
+  /* Header */
+  header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 3rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 300;
+    letter-spacing: 1px;
+    color: var(--text);
+  }
+  .logo span {
+    color: var(--accent);
+    font-style: italic;
+  }
+  .logo small {
+    display: block;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 300;
+    color: var(--muted);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+  .nav-tabs {
+    display: flex;
+    gap: 4px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 10px;
+    padding: 4px;
+  }
+  .nav-tab {
+    padding: 7px 18px;
+    border-radius: 7px;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .nav-tab.active {
+    background: rgba(255,255,255,0.1);
+    color: var(--text);
+  }
+
+  /* Views */
+  .view { display: none; animation: fadeIn 0.4s ease; }
+  .view.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ---- WRITE VIEW ---- */
+  .write-layout {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 2rem;
+    align-items: start;
+  }
+
+  .date-display {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px;
+    font-weight: 300;
+    color: var(--muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .journal-textarea {
+    width: 100%;
+    min-height: 320px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    color: var(--text);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 300;
+    line-height: 1.9;
+    padding: 1.8rem;
+    resize: none;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    outline: none;
+  }
+  .journal-textarea::placeholder {
+    color: rgba(255,255,255,0.12);
+    font-style: italic;
+  }
+  .journal-textarea:focus {
+    border-color: rgba(196,168,130,0.3);
+    box-shadow: 0 0 0 4px rgba(196,168,130,0.06);
+  }
+
+  .char-count {
+    text-align: right;
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 8px;
+    font-weight: 300;
+  }
+
+  .submit-btn {
+    margin-top: 1.2rem;
+    width: 100%;
+    padding: 14px;
+    background: rgba(196,168,130,0.12);
+    border: 1px solid rgba(196,168,130,0.3);
+    border-radius: 12px;
+    color: var(--accent);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.5px;
+  }
+  .submit-btn:hover:not(:disabled) {
+    background: rgba(196,168,130,0.2);
+    box-shadow: 0 0 20px rgba(196,168,130,0.1);
+  }
+  .submit-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  /* Sidebar */
+  .sidebar { display: flex; flex-direction: column; gap: 1.2rem; }
+
+  .sidebar-card {
+    background: rgba(255,255,255,0.025);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.4rem;
+  }
+  .sidebar-card h3 {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--muted);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  /* Mood result card */
+  .mood-result { display: none; }
+  .mood-result.visible { display: block; }
+  .mood-emoji { font-size: 52px; text-align: center; margin-bottom: 0.8rem; line-height: 1; }
+  .mood-label {
+    text-align: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-weight: 400;
+    text-transform: capitalize;
+    margin-bottom: 0.3rem;
+  }
+  .mood-intensity-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0.8rem 0;
+  }
+  .mood-intensity-bar {
+    flex: 1;
+    height: 4px;
+    background: rgba(255,255,255,0.07);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .mood-intensity-fill {
+    height: 100%;
+    border-radius: 2px;
+    transition: width 1s ease;
+  }
+  .mood-note {
+    font-size: 13px;
+    color: var(--muted);
+    font-style: italic;
+    text-align: center;
+    line-height: 1.6;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--border);
+    margin-top: 0.5rem;
+  }
+
+  /* Loading spinner */
+  .spinner {
+    display: none;
+    text-align: center;
+    padding: 2rem 0;
+  }
+  .spinner.visible { display: block; }
+  .spinner-ring {
+    width: 36px;
+    height: 36px;
+    border: 2px solid rgba(255,255,255,0.07);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin: 0 auto 0.8rem;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .spinner small { font-size: 12px; color: var(--muted); font-style: italic; }
+
+  /* Mood legend */
+  .legend-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* Recent entries mini list */
+  .entry-mini {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+  .entry-mini:last-child { border-bottom: none; }
+  .entry-mini:hover { opacity: 0.7; }
+  .entry-mini-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .entry-mini-info { flex: 1; min-width: 0; }
+  .entry-mini-date { font-size: 11px; color: var(--muted); }
+  .entry-mini-text {
+    font-size: 12px;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-style: italic;
+  }
+  .entry-mini-emoji { font-size: 16px; }
+
+  /* ---- TIMELINE VIEW ---- */
+  .timeline-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+  }
+  .timeline-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 300;
+  }
+  .timeline-title span { color: var(--accent); font-style: italic; }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 2.5rem;
+  }
+  .stat-card {
+    background: rgba(255,255,255,0.025);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1rem 1.2rem;
+    text-align: center;
+  }
+  .stat-val {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px;
+    font-weight: 300;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .stat-label {
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  /* Timeline grid */
+  .timeline-section {
+    background: rgba(255,255,255,0.02);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+  }
+  .timeline-section h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 300;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+    letter-spacing: 1px;
+  }
+
+  .day-labels {
+    display: grid;
+    grid-template-columns: 90px repeat(7, 1fr);
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .day-label {
+    font-size: 10px;
+    color: var(--muted);
+    text-align: center;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .week-row {
+    display: grid;
+    grid-template-columns: 90px repeat(7, 1fr);
+    gap: 6px;
+    margin-bottom: 6px;
+    align-items: center;
+  }
+  .week-label {
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 300;
+    padding-right: 8px;
+    text-align: right;
+  }
+
+  .day-cell {
+    aspect-ratio: 1;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    cursor: default;
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative;
+    max-width: 44px;
+    max-height: 44px;
+    margin: auto;
+  }
+  .day-cell.empty {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.05);
+  }
+  .day-cell.future {
+    background: rgba(255,255,255,0.02);
+  }
+  .day-cell.has-entry {
+    cursor: pointer;
+    border: 1px solid transparent;
+  }
+  .day-cell.has-entry:hover {
+    transform: scale(1.25);
+    z-index: 10;
+  }
+
+  /* Tooltip */
+  .tooltip {
+    display: none;
+    position: absolute;
+    bottom: calc(100% + 10px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: #1c1c2e;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 12px 14px;
+    width: 220px;
+    z-index: 100;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+    pointer-events: none;
+  }
+  .day-cell.has-entry:hover .tooltip { display: block; }
+  .tooltip-date { font-size: 10px; color: var(--muted); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 6px; }
+  .tooltip-mood { font-family: 'Cormorant Garamond', serif; font-size: 18px; text-transform: capitalize; margin-bottom: 4px; }
+  .tooltip-text { font-size: 11px; color: var(--muted); line-height: 1.5; font-style: italic; }
+
+  /* Mood distribution bar */
+  .mood-dist { margin-top: 1.5rem; }
+  .mood-dist-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .mood-dist-label { width: 70px; font-size: 12px; color: var(--muted); text-transform: capitalize; }
+  .mood-dist-track {
+    flex: 1;
+    height: 6px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .mood-dist-fill {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 1s ease;
+  }
+  .mood-dist-count { width: 24px; font-size: 11px; color: var(--muted); text-align: right; }
+
+  /* Entries list */
+  .entries-list { display: flex; flex-direction: column; gap: 12px; margin-top: 1rem; }
+  .entry-card {
+    background: rgba(255,255,255,0.025);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.2rem 1.4rem;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    transition: border-color 0.2s;
+    position: relative;
+  }
+  .entry-card:hover { border-color: rgba(255,255,255,0.12); }
+  .entry-card-emoji { font-size: 28px; flex-shrink: 0; }
+  .entry-card-body { flex: 1; min-width: 0; }
+  .entry-card-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+  .entry-card-date { font-size: 11px; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; }
+  .entry-card-mood-badge {
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 20px;
+    border: 1px solid currentColor;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    opacity: 0.8;
+  }
+  .entry-card-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    font-weight: 300;
+    color: var(--text);
+    line-height: 1.7;
+    font-style: italic;
+  }
+  .entry-card-note {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 6px;
+    font-style: italic;
+  }
+  .entry-delete-btn {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: none;
+    border: none;
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 14px;
+    opacity: 0;
+    transition: opacity 0.2s;
+    padding: 4px;
+    line-height: 1;
+  }
+  .entry-card:hover .entry-delete-btn { opacity: 0.5; }
+  .entry-delete-btn:hover { opacity: 1 !important; color: #ff4d6d; }
+
+  /* Empty state */
+  .empty-state {
+    text-align: center;
+    padding: 4rem 2rem;
+    color: var(--muted);
+  }
+  .empty-state-icon { font-size: 48px; margin-bottom: 1rem; opacity: 0.4; }
+  .empty-state-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 300;
+    margin-bottom: 0.5rem;
+  }
+  .empty-state-sub { font-size: 13px; opacity: 0.6; }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    background: #1c1c2e;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 12px 18px;
+    font-size: 13px;
+    color: var(--text);
+    z-index: 1000;
+    transform: translateY(20px);
+    opacity: 0;
+    transition: all 0.3s;
+    max-width: 300px;
+  }
+  .toast.show { transform: translateY(0); opacity: 1; }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .write-layout { grid-template-columns: 1fr; }
+    .stats-row { grid-template-columns: repeat(2, 1fr); }
+    .day-labels, .week-row { grid-template-columns: 60px repeat(7, 1fr); gap: 4px; }
+    header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="logo">
+      Mood <span>Journal</span>
+      <small>Your inner universe, mapped</small>
+    </div>
+    <nav class="nav-tabs">
+      <button class="nav-tab active" onclick="switchView('write')">✦ Write</button>
+      <button class="nav-tab" onclick="switchView('timeline')">◈ Timeline</button>
+      <button class="nav-tab" onclick="switchView('entries')">≡ All Entries</button>
+    </nav>
+  </header>
+
+  <!-- WRITE VIEW -->
+  <div id="view-write" class="view active">
+    <div class="write-layout">
+      <div>
+        <div class="date-display" id="today-date"></div>
+        <textarea
+          class="journal-textarea"
+          id="journal-input"
+          placeholder="What's stirring inside you today? Write freely — let your thoughts flow like water…"
+          maxlength="2000"
+          oninput="updateCharCount()"
+        ></textarea>
+        <div class="char-count"><span id="char-count">0</span> / 2000</div>
+        <button class="submit-btn" id="submit-btn" onclick="analyzeEntry()">
+          ✦ Capture this moment
+        </button>
+      </div>
+
+      <div class="sidebar">
+        <!-- Mood result -->
+        <div class="sidebar-card mood-result" id="mood-result">
+          <h3>Today's Aura</h3>
+          <div class="mood-emoji" id="result-emoji"></div>
+          <div class="mood-label" id="result-label"></div>
+          <div class="mood-intensity-row">
+            <span style="font-size:11px;color:var(--muted)">Intensity</span>
+            <div class="mood-intensity-bar">
+              <div class="mood-intensity-fill" id="result-intensity-bar"></div>
+            </div>
+            <span style="font-size:11px;color:var(--muted)" id="result-intensity-val"></span>
+          </div>
+          <div class="mood-note" id="result-note"></div>
+        </div>
+
+        <!-- Loading -->
+        <div class="sidebar-card spinner" id="spinner">
+          <div class="spinner-ring"></div>
+          <small>Reading your soul...</small>
+        </div>
+
+        <!-- Mood legend -->
+        <div class="sidebar-card">
+          <h3>Mood Palette</h3>
+          <div class="legend-grid">
+            <div class="legend-item"><div class="legend-dot" style="background:var(--joy)"></div>Joy</div>
+            <div class="legend-item"><div class="legend-dot" style="background:var(--calm)"></div>Calm</div>
+            <div class="legend-item"><div class="legend-dot" style="background:var(--sad)"></div>Sad</div>
+            <div class="legend-item"><div class="legend-dot" style="background:var(--anxious)"></div>Anxious</div>
+            <div class="legend-item"><div class="legend-dot" style="background:var(--excited)"></div>Excited</div>
+            <div class="legend-item"><div class="legend-dot" style="background:var(--angry)"></div>Angry</div>
+            <div class="legend-item"><div class="legend-dot" style="background:var(--tired)"></div>Tired</div>
+            <div class="legend-item"><div class="legend-dot" style="background:var(--love)"></div>Love</div>
+            <div class="legend-item"><div class="legend-dot" style="background:var(--neutral)"></div>Neutral</div>
+          </div>
+        </div>
+
+        <!-- Recent entries -->
+        <div class="sidebar-card" id="recent-card">
+          <h3>Recent</h3>
+          <div id="recent-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TIMELINE VIEW -->
+  <div id="view-timeline" class="view">
+    <div class="timeline-header">
+      <div class="timeline-title">Your <span>emotional</span> universe</div>
+    </div>
+
+    <div class="stats-row" id="stats-row">
+      <div class="stat-card">
+        <div class="stat-val" id="stat-total">0</div>
+        <div class="stat-label">Entries</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" id="stat-streak">0</div>
+        <div class="stat-label">Day Streak</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" id="stat-top-mood">—</div>
+        <div class="stat-label">Top Mood</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" id="stat-weeks">0</div>
+        <div class="stat-label">Weeks Active</div>
+      </div>
+    </div>
+
+    <div class="timeline-section">
+      <h3>Last 10 weeks — each dot is a day</h3>
+      <div class="day-labels">
+        <div></div>
+        <div class="day-label">Mon</div>
+        <div class="day-label">Tue</div>
+        <div class="day-label">Wed</div>
+        <div class="day-label">Thu</div>
+        <div class="day-label">Fri</div>
+        <div class="day-label">Sat</div>
+        <div class="day-label">Sun</div>
+      </div>
+      <div id="timeline-grid"></div>
+    </div>
+
+    <div class="timeline-section">
+      <h3>Mood distribution</h3>
+      <div class="mood-dist" id="mood-dist"></div>
+    </div>
+  </div>
+
+  <!-- ALL ENTRIES VIEW -->
+  <div id="view-entries" class="view">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem">
+      <div style="font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:300">All <span style="color:var(--accent);font-style:italic">Entries</span></div>
+      <button onclick="clearAll()" style="background:none;border:1px solid rgba(255,77,109,0.3);color:rgba(255,77,109,0.6);padding:6px 14px;border-radius:8px;font-size:12px;cursor:pointer;font-family:'DM Sans',sans-serif;">Clear All</button>
+    </div>
+    <div class="entries-list" id="entries-list"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const STORAGE_KEY = 'moodjournal_v1';
+const MOODS = {
+  joy:     { color: '#f5c842', glow: 'rgba(245,200,66,0.4)',    emoji: '☀️' },
+  calm:    { color: '#5dc8a0', glow: 'rgba(93,200,160,0.4)',    emoji: '🌊' },
+  sad:     { color: '#5b8fff', glow: 'rgba(91,143,255,0.4)',    emoji: '🌧️' },
+  anxious: { color: '#ff7c5c', glow: 'rgba(255,124,92,0.4)',    emoji: '⚡' },
+  excited: { color: '#c97bff', glow: 'rgba(201,123,255,0.4)',   emoji: '✨' },
+  angry:   { color: '#ff4d6d', glow: 'rgba(255,77,109,0.4)',    emoji: '🔥' },
+  tired:   { color: '#7a8aaa', glow: 'rgba(122,138,170,0.4)',   emoji: '🌙' },
+  love:    { color: '#ff9eb5', glow: 'rgba(255,158,181,0.4)',   emoji: '💫' },
+  neutral: { color: '#8a8a9a', glow: 'rgba(138,138,154,0.4)',   emoji: '⭐' },
+};
+
+function getEntries() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }
+  catch { return []; }
+}
+function saveEntries(entries) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+}
+function fmtDate(d) {
+  return new Date(d).toLocaleDateString('en-IN', { day:'numeric', month:'short', year:'numeric' });
+}
+function isoToday() {
+  const d = new Date();
+  return d.toISOString().slice(0,10);
+}
+function showToast(msg, dur=2800) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), dur);
+}
+
+// Init date display
+document.getElementById('today-date').textContent = new Date().toLocaleDateString('en-IN', {
+  weekday:'long', day:'numeric', month:'long', year:'numeric'
+});
+
+function updateCharCount() {
+  const v = document.getElementById('journal-input').value;
+  document.getElementById('char-count').textContent = v.length;
+}
+
+function switchView(v) {
+  document.querySelectorAll('.view').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(el => el.classList.remove('active'));
+  document.getElementById('view-'+v).classList.add('active');
+  event.target.classList.add('active');
+  if (v === 'timeline') renderTimeline();
+  if (v === 'entries') renderEntries();
+  if (v === 'write') renderRecent();
+}
+
+// ---- AI ANALYSIS ----
+async function analyzeEntry() {
+  const text = document.getElementById('journal-input').value.trim();
+  if (text.length < 15) { showToast('Write a little more to detect your mood ✦'); return; }
+
+  const btn = document.getElementById('submit-btn');
+  const spinner = document.getElementById('spinner');
+  const result = document.getElementById('mood-result');
+
+  btn.disabled = true;
+  spinner.classList.add('visible');
+  result.classList.remove('visible');
+
+  try {
+    const resp = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 300,
+        system: `You are an empathetic mood analyst. Analyze a journal entry and return ONLY a JSON object with these exact fields:
+{
+  "mood": "<one of: joy, calm, sad, anxious, excited, angry, tired, love, neutral>",
+  "intensity": <number 1-10>,
+  "note": "<one warm, poetic, insightful sentence about the emotional state>",
+  "emoji": "<single most fitting emoji>"
+}
+Return ONLY valid JSON, nothing else.`,
+        messages: [{ role: 'user', content: `Journal entry: "${text}"` }]
+      })
+    });
+
+    const data = await resp.json();
+    const raw = data.content[0].text.trim();
+    const parsed = JSON.parse(raw.replace(/```json|```/g, '').trim());
+
+    const mood = MOODS[parsed.mood] || MOODS.neutral;
+    const intensity = Math.min(10, Math.max(1, parsed.intensity));
+
+    // Show result
+    document.getElementById('result-emoji').textContent = parsed.emoji || mood.emoji;
+    document.getElementById('result-label').textContent = parsed.mood;
+    document.getElementById('result-label').style.color = mood.color;
+    document.getElementById('result-intensity-bar').style.width = (intensity * 10) + '%';
+    document.getElementById('result-intensity-bar').style.background = mood.color;
+    document.getElementById('result-intensity-val').textContent = intensity + '/10';
+    document.getElementById('result-note').textContent = parsed.note;
+
+    spinner.classList.remove('visible');
+    result.classList.add('visible');
+
+    // Save entry
+    const entries = getEntries();
+    const today = isoToday();
+    const existing = entries.findIndex(e => e.date === today);
+    const entry = {
+      id: Date.now(),
+      date: today,
+      text,
+      mood: parsed.mood,
+      intensity,
+      note: parsed.note,
+      emoji: parsed.emoji || mood.emoji
+    };
+    if (existing >= 0) entries[existing] = entry;
+    else entries.unshift(entry);
+    saveEntries(entries);
+
+    document.getElementById('journal-input').value = '';
+    updateCharCount();
+    renderRecent();
+    showToast(`${parsed.emoji} ${parsed.mood.charAt(0).toUpperCase() + parsed.mood.slice(1)} — entry saved ✦`);
+
+  } catch (err) {
+    console.error(err);
+    spinner.classList.remove('visible');
+    showToast('Something drifted... try again ✦');
+  }
+  btn.disabled = false;
+}
+
+// ---- RECENT LIST ----
+function renderRecent() {
+  const entries = getEntries().slice(0,5);
+  const list = document.getElementById('recent-list');
+  if (!entries.length) {
+    list.innerHTML = '<div style="font-size:12px;color:var(--muted);font-style:italic">No entries yet. Begin your story.</div>';
+    return;
+  }
+  list.innerHTML = entries.map(e => {
+    const m = MOODS[e.mood] || MOODS.neutral;
+    return `<div class="entry-mini">
+      <div class="entry-mini-dot" style="background:${m.color}"></div>
+      <div class="entry-mini-info">
+        <div class="entry-mini-date">${fmtDate(e.date)}</div>
+        <div class="entry-mini-text">${e.text.substring(0,60)}…</div>
+      </div>
+      <span class="entry-mini-emoji">${e.emoji}</span>
+    </div>`;
+  }).join('');
+}
+
+// ---- TIMELINE ----
+function renderTimeline() {
+  const entries = getEntries();
+  const byDate = {};
+  entries.forEach(e => byDate[e.date] = e);
+
+  // Stats
+  document.getElementById('stat-total').textContent = entries.length;
+
+  // Streak
+  let streak = 0, d = new Date();
+  while (true) {
+    const key = d.toISOString().slice(0,10);
+    if (byDate[key]) { streak++; d.setDate(d.getDate()-1); }
+    else break;
+  }
+  document.getElementById('stat-streak').textContent = streak;
+
+  // Top mood
+  const moodCount = {};
+  entries.forEach(e => moodCount[e.mood] = (moodCount[e.mood]||0)+1);
+  const topMood = Object.entries(moodCount).sort((a,b)=>b[1]-a[1])[0];
+  document.getElementById('stat-top-mood').textContent = topMood ? (MOODS[topMood[0]]?.emoji || '?') : '—';
+
+  // Weeks active
+  const weeks = new Set(entries.map(e => {
+    const d2 = new Date(e.date);
+    const dayOfWeek = d2.getDay();
+    const diff = d2.getDate() - dayOfWeek + (dayOfWeek === 0 ? -6 : 1);
+    return new Date(d2.setDate(diff)).toISOString().slice(0,10);
+  }));
+  document.getElementById('stat-weeks').textContent = weeks.size;
+
+  // Build grid — last 10 weeks
+  const today = new Date();
+  const todayDay = today.getDay(); // 0=Sun
+  // Find the Monday of current week
+  const daysToMon = todayDay === 0 ? 6 : todayDay - 1;
+  const currentMonday = new Date(today);
+  currentMonday.setDate(today.getDate() - daysToMon);
+  currentMonday.setHours(0,0,0,0);
+
+  const grid = document.getElementById('timeline-grid');
+  grid.innerHTML = '';
+  const todayISO = isoToday();
+
+  for (let w = 9; w >= 0; w--) {
+    const weekStart = new Date(currentMonday);
+    weekStart.setDate(currentMonday.getDate() - (w * 7));
+
+    const row = document.createElement('div');
+    row.className = 'week-row';
+
+    // Week label
+    const wLabel = document.createElement('div');
+    wLabel.className = 'week-label';
+    wLabel.textContent = weekStart.toLocaleDateString('en-IN', { day:'numeric', month:'short' });
+    row.appendChild(wLabel);
+
+    for (let d2 = 0; d2 < 7; d2++) {
+      const cellDate = new Date(weekStart);
+      cellDate.setDate(weekStart.getDate() + d2);
+      const iso = cellDate.toISOString().slice(0,10);
+      const isFuture = iso > todayISO;
+      const entry = byDate[iso];
+
+      const cell = document.createElement('div');
+      cell.className = 'day-cell';
+
+      if (isFuture) {
+        cell.classList.add('future');
+      } else if (entry) {
+        cell.classList.add('has-entry');
+        const m = MOODS[entry.mood] || MOODS.neutral;
+        cell.style.background = m.color;
+        cell.style.boxShadow = `0 0 12px ${m.glow}`;
+        cell.innerHTML = `<span style="font-size:14px">${entry.emoji}</span>
+          <div class="tooltip">
+            <div class="tooltip-date">${fmtDate(iso)}</div>
+            <div class="tooltip-mood" style="color:${m.color}">${entry.emoji} ${entry.mood}</div>
+            <div class="tooltip-text">${entry.text.substring(0,100)}${entry.text.length>100?'…':''}</div>
+          </div>`;
+      } else {
+        cell.classList.add('empty');
+        if (iso === todayISO) {
+          cell.style.border = '1px solid rgba(196,168,130,0.3)';
+          cell.style.boxShadow = '0 0 8px rgba(196,168,130,0.15)';
+        }
+      }
+      row.appendChild(cell);
+    }
+    grid.appendChild(row);
+  }
+
+  // Mood distribution
+  const dist = document.getElementById('mood-dist');
+  const total = entries.length || 1;
+  const moodOrder = ['joy','calm','excited','love','neutral','tired','sad','anxious','angry'];
+  dist.innerHTML = moodOrder.map(moodKey => {
+    const count = moodCount[moodKey] || 0;
+    if (!count) return '';
+    const m = MOODS[moodKey];
+    const pct = Math.round((count / total) * 100);
+    return `<div class="mood-dist-item">
+      <div class="mood-dist-label">${m.emoji} ${moodKey}</div>
+      <div class="mood-dist-track">
+        <div class="mood-dist-fill" style="width:${pct}%;background:${m.color}"></div>
+      </div>
+      <div class="mood-dist-count">${count}</div>
+    </div>`;
+  }).join('');
+
+  if (!entries.length) {
+    dist.innerHTML = '<div style="font-size:13px;color:var(--muted);text-align:center;padding:2rem;font-style:italic">No data yet — start writing to see your emotional patterns.</div>';
+  }
+}
+
+// ---- ENTRIES LIST ----
+function renderEntries() {
+  const entries = getEntries();
+  const list = document.getElementById('entries-list');
+  if (!entries.length) {
+    list.innerHTML = `<div class="empty-state">
+      <div class="empty-state-icon">🌌</div>
+      <div class="empty-state-title">Your universe awaits</div>
+      <div class="empty-state-sub">Write your first entry to begin mapping your inner world.</div>
+    </div>`;
+    return;
+  }
+  list.innerHTML = entries.map(e => {
+    const m = MOODS[e.mood] || MOODS.neutral;
+    return `<div class="entry-card">
+      <div class="entry-card-emoji">${e.emoji}</div>
+      <div class="entry-card-body">
+        <div class="entry-card-meta">
+          <span class="entry-card-date">${fmtDate(e.date)}</span>
+          <span class="entry-card-mood-badge" style="color:${m.color}">${e.mood}</span>
+          <span style="font-size:11px;color:var(--muted)">${e.intensity}/10</span>
+        </div>
+        <div class="entry-card-text">"${e.text}"</div>
+        ${e.note ? `<div class="entry-card-note">✦ ${e.note}</div>` : ''}
+      </div>
+      <button class="entry-delete-btn" onclick="deleteEntry(${e.id})">✕</button>
+    </div>`;
+  }).join('');
+}
+
+function deleteEntry(id) {
+  const entries = getEntries().filter(e => e.id !== id);
+  saveEntries(entries);
+  renderEntries();
+  showToast('Entry removed ✦');
+}
+
+function clearAll() {
+  if (confirm('Clear all journal entries? This cannot be undone.')) {
+    localStorage.removeItem(STORAGE_KEY);
+    renderEntries();
+    renderRecent();
+    showToast('All entries cleared ✦');
+  }
+}
+
+// Init
+renderRecent();
+</script>
+</body>
+</html>
